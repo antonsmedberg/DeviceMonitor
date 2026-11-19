@@ -25,10 +25,10 @@ analyzer_rules:
 
 excluded:
   - .claude
-  - .build
-  - .swiftpm
-  - DerivedData
-  - build
+  - "**/.build"
+  - "**/.swiftpm"
+  - "**/DerivedData"
+  - "**/build"
   - "**/Generated"
 
 no_empty_block:
