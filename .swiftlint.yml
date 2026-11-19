@@ -1,0 +1,177 @@
+only_rules:
+  - custom_rules
+  - no_empty_block
+  - file_name
+  - blanket_disable_command
+  - superfluous_disable_command
+  - invalid_swiftlint_command
+  - force_try
+  - force_cast
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - unused_parameter
+  - function_body_length
+  - closure_body_length
+  - type_body_length
+  - file_length
+  - cyclomatic_complexity
+  - nesting
+  - function_parameter_count
+  - large_tuple
+
+analyzer_rules:
+  - unused_declaration
+  - unused_import
+
+excluded:
+  - .claude
+  - .build
+  - .swiftpm
+  - DerivedData
+  - build
+  - "**/Generated"
+
+no_empty_block:
+  disabled_block_types: [function_bodies, initializer_bodies, closure_blocks]
+
+file_name:
+  excluded: ["main.swift", "LinuxMain.swift"]
+  suffix_pattern: "\\+.*"
+
+function_body_length:
+  warning: 40
+  error: 80
+
+closure_body_length:
+  warning: 30
+  error: 60
+
+type_body_length:
+  warning: 300
+  error: 500
+
+file_length:
+  warning: 400
+  error: 800
+  ignore_comment_only_lines: true
+
+cyclomatic_complexity:
+  warning: 10
+  error: 20
+  ignores_case_statements: true
+
+nesting:
+  type_level: 2
+  function_level: 3
+
+function_parameter_count:
+  warning: 5
+  error: 7
+  ignores_default_parameters: true
+
+custom_rules:
+  no_comments:
+    name: "No comments"
+    regex: '(?<![:/])(//|/\*)(?![^\n]*(https?://|FB\d{7,9}|rdar://|swiftlint:|swift-format-ignore|swift-tools-version|sourcery:|periphery:|[Cc]opyright|SPDX-License-Identifier|Licen[cs]ed))'
+    match_kinds: [comment, comment.mark]
+    message: "Delete the comment and let the code say it: a name, a type, an assertion or a test. A comment that justifies a workaround marks a wrong fix, so fix the cause. Kept only: a license line, a tool directive, a link to an outside constraint (URL, FB number)."
+    severity: error
+
+  no_doc_comments:
+    name: "No doc comments"
+    regex: '///|/\*\*'
+    match_kinds: [doccomment, doccomment.field]
+    message: "Move the fact into the code (a unit in the name or type, a rule in a test), then delete the doc comment. Only a published library keeps doc comments, by removing this rule from its own .swiftlint.yml."
+    severity: error
+
+  generic_type_name:
+    name: "Generic type name"
+    regex: '\b(class|struct|enum|actor|protocol|typealias)\s+\w*(Manager|Helpers?|Utils?|Utility|Utilities|Processor|Wrapper|Impl|Misc|Stuff|Thing)\b'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "Name the type for what it is in the domain (the project's Words list). A Manager, Helper or Utils name hides a grab-bag: split it by responsibility and name each part, for example ImageCache, Uploader, Calendar.weekdays."
+    severity: error
+
+  hype_name:
+    name: "Hype or version word in a name"
+    regex: '\b(class|struct|enum|actor|protocol|typealias|func|let|var)\s+((Enhanced|Advanced|Improved|Better|Modern|New|My|Smart|enhanced|advanced|improved|better|modern|smart)[A-Z]\w*|\w+V\d+)\b'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "Drop the hype or time word (Enhanced, Advanced, Smart, New, My, V2). Say what makes it different, or replace the old one so a single name remains."
+    severity: warning
+
+  no_gcd:
+    name: "Grand Central Dispatch"
+    regex: '\bDispatch(Queue|Group|WorkItem)\b|\.asyncAfter\b'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "Use Swift concurrency: async/await, actors, @MainActor, a TaskGroup. A delay that fixes ordering hides a race, so await the event it waits for instead."
+    severity: error
+
+  timing_fix:
+    name: "Sleep or timer"
+    regex: '\b(Task|Thread)\.sleep\b|\busleep\(|\bTimer\.(scheduledTimer|publish)\b'
+    excluded: '.*Delay\.swift$'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "A sleep or timer that waits for something hides an ordering bug: await the event (a continuation, an AsyncStream, .task(id:), a transaction completion). A real product delay (debounce, retry backoff) lives with its Duration in one file whose name ends in Delay.swift, which this rule skips; UI ticks use TimelineView."
+    severity: warning
+
+  no_unchecked_sendable:
+    name: "Unchecked Sendable"
+    regex: '@unchecked\s+Sendable\b|\bnonisolated\(unsafe\)'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "This silences the compiler instead of fixing isolation: make it an actor, @MainActor, a value type, or guard the state with Mutex from Synchronization."
+    severity: error
+
+  no_anyview:
+    name: "AnyView"
+    regex: '\bAnyView\b'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "AnyView erases view identity and costs diffing: use @ViewBuilder, some View, a generic, or a switch over an enum."
+    severity: error
+
+  no_observable_object:
+    name: "ObservableObject"
+    regex: '\bObservableObject\b|@Published\b|@StateObject\b|@ObservedObject\b|@EnvironmentObject\b|\.environmentObject\('
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "Use Observation: @Observable, with @State for ownership, @Bindable for bindings and @Environment for injection."
+    severity: error
+
+  soft_deprecated_swiftui:
+    name: "Deprecated SwiftUI API"
+    regex: '\bNavigationView\b|\.foregroundColor\(|\.cornerRadius\(|\.navigationBarTitle\(|\.navigationBarItems\(|\.edgesIgnoringSafeArea\(|\.accentColor\(|\.autocapitalization\('
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "Deprecated SwiftUI API. Use NavigationStack or NavigationSplitView, foregroundStyle, clipShape(.rect(cornerRadius:)), navigationTitle, toolbar, ignoresSafeArea, tint, textInputAutocapitalization."
+    severity: error
+
+  onappear_task:
+    name: "Task in onAppear"
+    regex: '\.onAppear\s*\{\s*Task\s*\{'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "Use .task { } or .task(id:): it starts with the view and is cancelled when the view goes away."
+    severity: error
+
+  no_main_screen:
+    name: "UIScreen.main"
+    regex: '\bUIScreen\.main\b'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "UIScreen.main is deprecated and wrong with several windows and on iPhone Duo: read the window scene's screen, or use @Environment(\\.displayScale) and the view's own geometry."
+    severity: error
+
+  discarded_try:
+    name: "Discarded error"
+    regex: '_\s*=\s*try\?'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "This drops an error. Handle it, propagate it with throws, or log it with Logger; when failure is expected and harmless, say so with a do/catch that names the case."
+    severity: warning
+
+  no_print:
+    name: "Print debugging"
+    regex: '(?<![\w.])(print|debugPrint|NSLog)\('
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "Use Logger (import os) with a subsystem and category, or delete the debug output. A command-line target that prints by design turns this rule off for its folder."
+    severity: warning
+
+  singleton:
+    name: "Singleton"
+    regex: '\bstatic\s+(let|var)\s+(shared|instance)\s*[:=]'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: "A singleton is hidden global state: pass the dependency in through an init parameter or @Environment. Keep shared only for a resource the system truly has one of."
+    severity: warning

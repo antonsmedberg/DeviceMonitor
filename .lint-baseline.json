@@ -1,0 +1,421 @@
+{
+ "ruff": [
+  [
+   ".github/scripts/find-simulator.py",
+   "b21e52865a23",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/find-simulator.py",
+   "ea5e05cf20c7",
+   "E501 Line too long (# > #)"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "05fcac7edef5",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "2c719ebac712",
+   "PTH122 `os.path.splitext()` should be replaced by `Path.suffix`, `Path.stem`, and `Path.parent`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "306d5ef0bdd7",
+   "PTH123 `open()` should be replaced by `Path.open()`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "3283acfa8a4d",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "38de9511245c",
+   "PTH208 Use `pathlib.Path.iterdir()` instead."
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "393ebd611fae",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "41dafb2b763d",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "47be2614b38f",
+   "PTH103 `os.makedirs()` should be replaced by `Path.mkdir(parents=True)`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "4aff59f95638",
+   "PTH119 `os.path.basename()` should be replaced by `Path.name`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "5b4016411231",
+   "PTH112 `os.path.isdir()` should be replaced by `Path.is_dir()`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "6142ffc7e4cd",
+   "PTH110 `os.path.exists()` should be replaced by `Path.exists()`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "682f27258d5c",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "6a75721bbc64",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "7536e317e9a1",
+   "PTH103 `os.makedirs()` should be replaced by `Path.mkdir(parents=True)`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "8226a214c71a",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "8226a214c71a",
+   "PTH123 `open()` should be replaced by `Path.open()`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "8573ef7da6c7",
+   "PTH208 Use `pathlib.Path.iterdir()` instead."
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "969d97fa2637",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "a59d40e3ca7c",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "ae91d700236f",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "c131fec5ba5d",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "c3cf7c719ff4",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "c82b0d18c976",
+   "E501 Line too long (# > #)"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "cbda92dc633d",
+   "PTH113 `os.path.isfile()` should be replaced by `Path.is_file()`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "d116ca7eb381",
+   "PTH123 `open()` should be replaced by `Path.open()`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "d3ffa94467ab",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "e15d2bd8ad0a",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "e3059a9cc998",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "e3f0d90e8842",
+   "PTH107 `os.remove()` should be replaced by `Path.unlink()`"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "fa5fd092ac81",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "039fe9edf1a8",
+   "E501 Line too long (# > #)"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "04fe4b516c2b",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "057761ae83ad",
+   "PTH109 `os.getcwd()` should be replaced by `Path.cwd()`"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "057761ae83ad",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "11f2fe5f4c07",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "163e7276f226",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "21d382c11c66",
+   "PTH123 `open()` should be replaced by `Path.open()`"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "21d382c11c66",
+   "SIM115 Use a context manager for opening files"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "32e06da8a070",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "33223ae4529c",
+   "E501 Line too long (# > #)"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "51dacf358b7c",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "536b29e6c1bb",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "5cc6114b6d2e",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "64d8bcf49141",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "65b9858e68d6",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "6ee0b22319dc",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "6ee0b22319dc",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "85be86df5b7a",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "8afb6766215f",
+   "PTH123 `open()` should be replaced by `Path.open()`"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "915656db0bdb",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "915656db0bdb",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "9f05bc185374",
+   "PTH110 `os.path.exists()` should be replaced by `Path.exists()`"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "a7edfbff24f0",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "ac5de8e94d09",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "cc3c6027dd1d",
+   "PTH111 `os.path.expanduser()` should be replaced by `Path.expanduser()`"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "cc3c6027dd1d",
+   "PTH207 Replace `glob` with `Path.glob` or `Path.rglob`"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "cd43d0f8e3f8",
+   "PTH113 `os.path.isfile()` should be replaced by `Path.is_file()`"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "d28c996891a3",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "d28c996891a3",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "d617ca26db87",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "d839c63a2c91",
+   "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "d839c63a2c91",
+   "PTH207 Replace `glob` with `Path.glob` or `Path.rglob`"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "e80fd4bd0010",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "e95c468a8f42",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "f5dda9400e8f",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "fb93e90cc8be",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "fdd114541083",
+   "T201 `print` found"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "ffcb92ddb364",
+   "T201 `print` found"
+  ]
+ ],
+ "scan": [
+  [
+   ".github/scripts/find-simulator.py",
+   "6a30e66349c9",
+   "doc: \"\"\"Prints the UDID of an available simulator with exactly this name on the newest iOS runtime.\"\"\""
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "c367c2ee43b8",
+   "comment: # (device, target folder)"
+  ],
+  [
+   ".github/scripts/place-screenshots.py",
+   "f7c844f99f7b",
+   "doc: \"\"\"Copies exported xcresult attachments into Media/screenshots using the human-readable names, and the"
+  ],
+  [
+   ".github/scripts/print-crash-reports.py",
+   "e908cb8ab0bc",
+   "doc: \"\"\"Prints the newest simulator crash reports and the test-log lines that explain a failed CI test run.\"\"\""
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "05035113b2f3",
+   "doc: /// rounded tile whose strength follows that address's state. `heat` and `tints` hold one entry per"
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "0e56d49d8e35",
+   "comment: // MARK: - Stitchable shaders used from SwiftUI (fill shaders: half4 name(float2 position, args...))"
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "3e237789259c",
+   "doc: /// Whole address map in one pass: the fragment finds its cell from `position` and draws a still,"
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "53231bfd2673",
+   "comment: // Rounded-square signed distance in cell space (half-extent normalised to #)."
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "8997910d1f6f",
+   "doc: /// A soft halo of the layer's own colour: the layer plus # samples on two rings around each pixel."
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "c0fbe97ca131",
+   "comment: // MARK: - Layer effects (half4 name(float2 position, SwiftUI::Layer layer, args...))"
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "c96147c26355",
+   "doc: /// `radius` is in points (user space, like `position`); `intensity` scales the halo, #...#."
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "eb5705cdfe33",
+   "doc: /// Premultiplied colours: the halo is composited under the layer, so marks stay crisp."
+  ],
+  [
+   "DeviceMonitor/Graphics/Shaders.metal",
+   "f2586e51fe20",
+   "doc: /// cell, row by row."
+  ]
+ ]
+}
